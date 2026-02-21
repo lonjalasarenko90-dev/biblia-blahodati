@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Пояснення благодаті — Біблія Благодаті</title>
+  <style>
+:root {
+  --cream: #faf7f2;
+  --parchment: #f0ead8;
+  --gold: #c8973f;
+  --gold-light: #e8c97a;
+  --gold-dark: #9a6f28;
+  --brown: #5c3d1e;
+  --brown-light: #8b6340;
+  --text: #2c1a0e;
+  --text-muted: #7a5c3e;
+  --border: #d4c4a0;
+  --shadow: rgba(92,61,30,0.12);
+  --white: #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Georgia','Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+}
+a{color:inherit}
+.topbar{
+  background: linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 100%);
+  color: var(--gold-light);
+  padding: 14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 2px 8px var(--shadow);
+  position:sticky; top:0; z-index:10;
+}
+.topbar h1{font-size:18px;font-weight:normal;letter-spacing:.04em;flex:1;font-style:italic}
+.back-btn{
+  background:none;border:none;color:var(--gold-light);
+  font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;
+}
+.back-btn:hover{background:rgba(255,255,255,.1)}
+.container{max-width:720px;margin:0 auto;padding:16px}
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 2px 6px var(--shadow);
+  padding:14px;
+  margin-bottom:12px;
+}
+.badge{
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  font-weight:bold;
+}
+.h2{
+  margin:12px 0 10px;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.input, select, textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-family:Georgia,serif;
+  background:var(--cream);
+  color:var(--text);
+  outline:none;
+}
+.input:focus, select:focus, textarea:focus{border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1}
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-family:Georgia,serif;
+  background:var(--parchment);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.btn:hover{background:var(--border)}
+.btn-primary{background:var(--gold);color:var(--white);border-color:var(--gold-dark)}
+.btn-primary:hover{background:var(--gold-dark)}
+.small{font-size:12px;color:var(--text-muted);line-height:1.6}
+.title{
+  font-size:22px;
+  color:var(--brown);
+  font-style:italic;
+  margin:8px 0 6px;
+}
+.quote{
+  padding:10px 12px;
+  background:var(--parchment);
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  margin:10px 0;
+  font-style:italic;
+}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{
+  font-size:12px;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--cream);
+  color:var(--text-muted);
+}
+hr.sep{border:none;border-top:1px solid var(--border);margin:12px 0}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="back-btn" onclick="location.href='index.html'">←</button>
+    <h1>Пояснення благодаті</h1>
+    <button class="back-btn" onclick="location.href='questions.html'" title="Питання">❓</button>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="h2">Фільтр</div>
+      <div class="row">
+        <select id="bookFilter">
+          <option value="all" selected>Усі книги</option>
+          <option value="john">Іван</option>
+          <option value="romans">Римлян</option>
+        </select>
+        <input class="input" id="search" placeholder="Пошук: слово / фраза / тема…" />
+      </div>
+      <div class="small" style="margin-top:10px">
+        ✍️ Додавати нові пояснення дуже просто: відкрий цей файл <b>explanations.html</b> і допиши ще один обʼєкт у масиві <b>EXPLANATIONS</b> нижче.
+      </div>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="card">
+      <div class="h2">Швидка інструкція (1 хвилина)</div>
+      <div class="small">
+        1) Відкрий <b>explanations.html</b><br>
+        2) Знайди <b>const EXPLANATIONS = [...]</b><br>
+        3) Скопіюй будь-яку картку, встав нижче, зміни поля: <b>ref</b>, <b>verse</b>, <b>text</b>, <b>tags</b>.<br>
+        4) Збережи файл — і на сайті зʼявиться нове пояснення.
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * ✅ ТУТ ТИ ДОДАЄШ СВОЇ ПОЯСНЕННЯ
+ * Поля:
+ *  - id: унікальний рядок
+ *  - book: 'john' або 'romans'
+ *  - ref: посилання (напр. "Іван 3:16")
+ *  - verse: коротка цитата/уривок (можна 1–2 речення)
+ *  - text: твоє пояснення благодаті
+ *  - tags: масив тегів
+ *  - date: "2026-02-20" (можна будь-яка)
+ */
+const EXPLANATIONS = [
+  {
+    id: "john-3-16",
+    book: "john",
+    ref: "Іван 3:16",
+    verse: "Так бо полюбив Бог світ, що Сина свого єдинородного дав…",
+    text: "Тут видно серце Отця: Він не торгується зі світом і не ставить умов «спочатку стань кращим». Він уже дав Сина. Благодать — це дар, а віра — це прийняття подарунка.",
+    tags: ["любов", "дар", "вічне життя"],
+    date: "2026-02-20"
+  },
+  {
+    id: "rom-5-8",
+    book: "romans",
+    ref: "Римлян 5:8",
+    verse: "Бог показує свою любов до нас тим, що Христос умер за нас, коли ми були ще грішниками.",
+    text: "Любов не чекала нашої «правильності». Хрест — це доказ: Бог діє перший. Тому спасіння не тримається на моїй силі — воно тримається на Його любові та завершеній праці Христа.",
+    tags: ["хрест", "любов", "опора"],
+    date: "2026-02-20"
+  }
+];
+
+function bookLabel(book) {
+  if (book === "john") return "Іван";
+  if (book === "romans") return "Римлян";
+  return "";
+}
+
+function escapeHtml(s) {
+  return (s ?? "").toString()
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function render() {
+  const scope = document.getElementById("bookFilter").value;
+  const q = document.getElementById("search").value.trim().toLowerCase();
+
+  const items = EXPLANATIONS
+    .filter(x => scope === "all" ? true : x.book === scope)
+    .filter(x => {
+      if (!q) return true;
+      const hay = (x.ref + " " + x.verse + " " + x.text + " " + (x.tags||[]).join(" ")).toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a,b) => (b.date||"").localeCompare(a.date||""));
+
+  const list = document.getElementById("list");
+  if (!items.length) {
+    list.innerHTML = `<div class="card"><div class="small">Нічого не знайдено. Спробуй інший запит або книгу.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(x => `
+    <div class="card">
+      <div class="badge">${escapeHtml(bookLabel(x.book))} • ${escapeHtml(x.ref)}</div>
+      <div class="quote">${escapeHtml(x.verse)}</div>
+      <div style="white-space:pre-wrap; line-height:1.75">${escapeHtml(x.text)}</div>
+      <div class="tags">
+        ${(x.tags||[]).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+      </div>
+      <div class="small" style="margin-top:10px">📅 ${escapeHtml(x.date || "")}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("bookFilter").addEventListener("change", render);
+document.getElementById("search").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

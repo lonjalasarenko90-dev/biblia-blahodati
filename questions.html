@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Питання — Біблія Благодаті</title>
+  <style>
+:root {
+  --cream: #faf7f2;
+  --parchment: #f0ead8;
+  --gold: #c8973f;
+  --gold-light: #e8c97a;
+  --gold-dark: #9a6f28;
+  --brown: #5c3d1e;
+  --brown-light: #8b6340;
+  --text: #2c1a0e;
+  --text-muted: #7a5c3e;
+  --border: #d4c4a0;
+  --shadow: rgba(92,61,30,0.12);
+  --white: #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Georgia','Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+
+/* TOPBAR */
+.topbar{
+  background: linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 100%);
+  color: var(--gold-light);
+  padding: 14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 2px 8px var(--shadow);
+  position:sticky; top:0; z-index:10;
+}
+.topbar h1{font-size:18px;font-weight:normal;letter-spacing:.04em;flex:1;font-style:italic}
+.back-btn{
+  background:none;border:none;color:var(--gold-light);
+  font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;
+}
+.back-btn:hover{background:rgba(255,255,255,.1)}
+
+/* PAGE HERO */
+.page-hero {
+  background: linear-gradient(160deg, #2a1508 0%, #4a2810 50%, var(--brown) 100%);
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+.page-hero::before {
+  content: '❓';
+  font-size: 48px;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 12px rgba(200,151,63,0.5));
+}
+.page-hero h2 {
+  font-size: 22px;
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+.page-hero p {
+  color: rgba(232,201,122,0.7);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* CONTAINER */
+.container{max-width:720px;margin:0 auto;padding:16px}
+
+/* CARDS */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 2px 6px var(--shadow);
+  padding:18px;
+  margin-bottom:14px;
+}
+.section-label {
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* FORM */
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+input, textarea {
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-family:Georgia,serif;
+  font-size: 14px;
+  background:var(--cream);
+  color:var(--text);
+  outline:none;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus { border-color:var(--gold); }
+textarea { resize: vertical; }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.btn {
+  flex: 1;
+  min-width: 130px;
+  border:none;
+  border-radius:10px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-family:Georgia,serif;
+  font-size: 14px;
+  border:1px solid var(--border);
+  background:var(--parchment);
+  color:var(--text);
+  transition: all 0.2s;
+}
+.btn:hover{background:var(--border)}
+.btn-primary{background:var(--gold);color:var(--white);border-color:var(--gold-dark)}
+.btn-primary:hover{background:var(--gold-dark)}
+
+/* POPULAR QUESTIONS */
+.popular-q {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--brown);
+  font-style: italic;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.popular-q:hover { border-color: var(--gold); background: #ede4cc; }
+.popular-q .q-icon { font-size: 16px; flex-shrink: 0; }
+
+/* TELEGRAM CARD */
+.tg-card {
+  background: linear-gradient(135deg, #e8f4fd, #d6ecf7);
+  border: 1px solid #b0d4e8;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tg-icon { font-size: 36px; flex-shrink: 0; }
+.tg-body h3 { font-size: 15px; color: #1a4a6b; margin-bottom: 4px; }
+.tg-body p { font-size: 13px; color: #4a6a7b; line-height: 1.5; }
+.tg-btn {
+  margin-top: 10px;
+  background: #0088cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tg-btn:hover { background: #006699; }
+
+/* SUCCESS TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--brown); color: var(--gold-light);
+  padding: 12px 22px; border-radius: 999px;
+  font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="back-btn" onclick="location.href='index.html'">←</button>
+    <h1>Питання</h1>
+    <button class="back-btn" onclick="location.href='explanations.html'" title="Пояснення">✨</button>
+  </div>
+
+  <div class="page-hero">
+    <h2>Постав питання</h2>
+    <p>Особисто відповім на кожне</p>
+  </div>
+
+  <div class="container">
+
+    <!-- FORM CARD -->
+    <div class="card">
+      <div class="section-label">📩 Написати на email</div>
+
+      <div class="field">
+        <label>Твоє імʼя (необовʼязково)</label>
+        <input id="name" placeholder="Наприклад: Марія" />
+      </div>
+      <div class="field">
+        <label>Твоє питання</label>
+        <textarea id="question" rows="5" placeholder="Напиши що тебе хвилює…"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="sendMail()">📩 Надіслати</button>
+        <button class="btn" onclick="copyText()">📋 Скопіювати</button>
+      </div>
+    </div>
+
+    <!-- POPULAR QUESTIONS -->
+    <div class="card">
+      <div class="section-label">💬 Часті питання — натисни щоб вставити</div>
+      <div class="popular-q" onclick="insertQ(this)">
+        <span class="q-icon">🤔</span>
+        <span>А якщо я продовжую грішити — чи дійсна благодать для мене?</span>
+      </div>
+      <div class="popular-q" onclick="insertQ(this)">
+        <span class="q-icon">⚖️</span>
+        <span>Що з судом Божим? Хіба гріх не має наслідків?</span>
+      </div>
+      <div class="popular-q" onclick="insertQ(this)">
+        <span class="q-icon">🌍</span>
+        <span>Чи всі врятовані? Що таке загальне примирення?</span>
+      </div>
+      <div class="popular-q" onclick="insertQ(this)">
+        <span class="q-icon">🙏</span>
+        <span>Чи потрібно «просити прощення» кожен день, щоб Бог не відвернувся?</span>
+      </div>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div class="tg-card" id="tg-card" style="display:none">
+      <div class="tg-icon">✈️</div>
+      <div class="tg-body">
+        <h3>Telegram</h3>
+        <p>Також можеш написати напряму в Telegram-канал / чат.</p>
+        <button class="tg-btn" onclick="openTelegram()">Відкрити Telegram</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// ⚙️ НАЛАШТУВАННЯ — заміни на свої дані
+// =============================================
+const OWNER_EMAIL = "your@email.com";   // ← ЗАМІНИ на свою пошту
+const TELEGRAM_LINK = "";               // ← напр. "https://t.me/yourchannel" або залиш порожнім
+// =============================================
+
+// Показати Telegram кнопку якщо є посилання
+if (TELEGRAM_LINK) document.getElementById("tg-card").style.display = "flex";
+
+function insertQ(el) {
+  const text = el.querySelector("span:last-child").textContent.trim();
+  document.getElementById("question").value = text;
+  document.getElementById("question").focus();
+  showToast("Питання вставлено ✅");
+}
+
+function buildBody() {
+  const name = document.getElementById("name").value.trim();
+  const q = document.getElementById("question").value.trim();
+  return `Імʼя: ${name || "—"}\n\nПитання:\n${q}`;
+}
+
+function sendMail() {
+  const q = document.getElementById("question").value.trim();
+  if (!q) { showToast("Напиши питання спочатку 🙏"); return; }
+  if (!OWNER_EMAIL || OWNER_EMAIL.includes("your@email.com")) {
+    showToast("Встав свою пошту в OWNER_EMAIL у файлі questions.html");
+    return;
+  }
+  const subject = "Питання: Біблія Благодаті";
+  const body = buildBody();
+  location.href = `mailto:${encodeURIComponent(OWNER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+async function copyText() {
+  const q = document.getElementById("question").value.trim();
+  if (!q) { showToast("Спочатку напиши питання 🙏"); return; }
+  const body = buildBody();
+  try {
+    await navigator.clipboard.writeText(body);
+    showToast("Скопійовано ✅");
+  } catch(e) {
+    showToast("Не вдалось. Скопіюй вручну.");
+  }
+}
+
+function openTelegram() {
+  if (TELEGRAM_LINK) window.open(TELEGRAM_LINK, "_blank");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
+</script>
+</body>
+</html>

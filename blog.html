@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Роздуми — Біблія Благодаті</title>
+  <style>
+:root {
+  --cream: #faf7f2;
+  --parchment: #f0ead8;
+  --gold: #c8973f;
+  --gold-light: #e8c97a;
+  --gold-dark: #9a6f28;
+  --brown: #5c3d1e;
+  --brown-light: #8b6340;
+  --text: #2c1a0e;
+  --text-muted: #7a5c3e;
+  --border: #d4c4a0;
+  --shadow: rgba(92,61,30,0.12);
+  --white: #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Georgia','Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+
+/* TOPBAR */
+.topbar{
+  background: linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 100%);
+  color: var(--gold-light);
+  padding: 14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 2px 8px var(--shadow);
+  position:sticky; top:0; z-index:10;
+}
+.topbar h1{font-size:18px;font-weight:normal;letter-spacing:.04em;flex:1;font-style:italic}
+.back-btn{
+  background:none;border:none;color:var(--gold-light);
+  font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;
+}
+.back-btn:hover{background:rgba(255,255,255,.1)}
+
+/* PAGE HERO */
+.page-hero {
+  background: linear-gradient(160deg, #2a1508 0%, #4a2810 50%, var(--brown) 100%);
+  padding: 28px 20px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '🎙';
+  font-size: 48px;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 12px rgba(200,151,63,0.5));
+}
+.page-hero h2 {
+  font-size: 22px;
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+.page-hero p {
+  color: rgba(232,201,122,0.7);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* CONTAINER */
+.container{max-width:720px;margin:0 auto;padding:16px}
+
+/* CARDS */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 2px 6px var(--shadow);
+  padding:18px;
+  margin-bottom:14px;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 4px 14px var(--shadow); }
+
+.post-date {
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.06em;
+  margin-bottom: 6px;
+}
+.post-title{
+  font-size:19px;
+  color:var(--brown);
+  font-style:italic;
+  line-height: 1.4;
+  margin-bottom:12px;
+}
+.post-body {
+  font-size:14px;
+  line-height:1.85;
+  color:var(--text);
+  white-space:pre-wrap;
+}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{
+  font-size:12px;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--cream);
+  color:var(--text-muted);
+}
+
+/* HOW-TO CARD */
+.howto {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.howto-title {
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.howto p { font-size:13px; color:var(--text-muted); line-height:1.7; }
+.howto b { color: var(--brown); }
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.nav-link {
+  flex: 1;
+  min-width: 130px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--brown);
+  box-shadow: 0 1px 4px var(--shadow);
+  transition: all 0.2s;
+}
+.nav-link:hover { border-color: var(--gold); background: var(--parchment); }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="back-btn" onclick="location.href='index.html'">←</button>
+    <h1>Роздуми</h1>
+    <button class="back-btn" onclick="location.href='explanations.html'" title="Пояснення">✨</button>
+  </div>
+
+  <div class="page-hero">
+    <h2>Роздуми про Благодать</h2>
+    <p>Думки · Одкровення · Просте Євангеліє</p>
+  </div>
+
+  <div class="container">
+
+    <div class="nav-links">
+      <div class="nav-link" onclick="location.href='explanations.html'">✨ Пояснення</div>
+      <div class="nav-link" onclick="location.href='questions.html'">❓ Питання</div>
+    </div>
+
+    <div id="posts"></div>
+
+    <div class="howto">
+      <div class="howto-title">✍️ Як додати новий роздум</div>
+      <p>
+        1) Відкрий <b>blog.html</b><br>
+        2) Знайди <b>const POSTS = [...]</b><br>
+        3) Скопіюй один пост, встав нижче, зміни <b>title</b>, <b>text</b>, <b>tags</b>, <b>date</b><br>
+        4) Збережи — і публікація зʼявиться на сайті.
+      </p>
+    </div>
+
+  </div>
+
+<script>
+/**
+ * ✅ ТУТ ТИ ДОДАЄШ СВОЇ РОЗДУМИ
+ * Поля:
+ *  - id:    унікальний рядок
+ *  - title: заголовок
+ *  - text:  текст роздуму (Enter між абзацами)
+ *  - tags:  масив тегів
+ *  - date:  "2026-02-20"
+ */
+const POSTS = [
+  {
+    id: "post-1",
+    title: "Благодать — це не «дозвіл на гріх», а Божа сила до життя",
+    text: "Коли люди чують слово «благодать», вони іноді думають про слабкість. Але в Писанні благодать — це дія Бога, Його дар і Його сила.\n\nВона переносить людину з осуду у життя. Там, де був тягар, зʼявляється свобода. Там, де була провина, зʼявляється праведність у Христі.",
+    tags: ["благодать", "сила", "свобода"],
+    date: "2026-02-20"
+  },
+  {
+    id: "post-2",
+    title: "Хрест — місце, де гріх і смерть залишились назавжди",
+    text: "Гріх і смерть — один пакет, який Христос взяв на себе. На хресті це було завершено.\n\nВоскресіння — це проголошення нового життя: виправдання і вічність для людей.",
+    tags: ["хрест", "воскресіння", "вічне життя"],
+    date: "2026-02-20"
+  }
+];
+
+function escapeHtml(s) {
+  return (s ?? "").toString()
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function renderPosts() {
+  const el = document.getElementById("posts");
+  const items = POSTS.slice().sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+  if (!items.length) {
+    el.innerHTML = `<div class="card"><p style="color:var(--text-muted);font-size:14px">Роздуми скоро зʼявляться 🙏</p></div>`;
+    return;
+  }
+  el.innerHTML = items.map(p => `
+    <div class="card">
+      <div class="post-date">📅 ${escapeHtml(p.date || "")}</div>
+      <div class="post-title">${escapeHtml(p.title)}</div>
+      <div class="post-body">${escapeHtml(p.text)}</div>
+      <div class="tags">
+        ${(p.tags||[]).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+renderPosts();
+</script>
+</body>
+</html>
